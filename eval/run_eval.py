@@ -1,6 +1,6 @@
 """Runs the evaluation set and scores it with fixed rules (no model judges another model).
 
-  python eval/run_eval.py                          both prompt versions, in this process
+  python eval/run_eval.py                          all prompt versions, in this process
   python eval/run_eval.py --url https://host       the running service instead
 """
 import argparse
@@ -44,7 +44,7 @@ def has(text, option):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--url")
-    ap.add_argument("--prompts", default="v1,v2")
+    ap.add_argument("--prompts", default="v1,v2,v3")
     ap.add_argument("--repeat", type=int, default=1)
     ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--label", default="local")

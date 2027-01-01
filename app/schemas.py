@@ -116,4 +116,4 @@ class Answer(Strict):
 
 class AskRequest(Strict):
     query: str = Field(min_length=3, max_length=600)
-    prompt_version: Literal["v1", "v2"] = "v2"
+    prompt_version: Literal["v1", "v2", "v3"] = "v3"

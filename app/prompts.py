@@ -1,4 +1,4 @@
-"""Both versions of the system prompt. What changed, and why, is in docs/PROMPTS.md; results are in eval/results/."""
+"""All three versions of the system prompt. What changed, and why, is in docs/PROMPTS.md; results are in eval/results/."""
 from .tools import CATALOGUE
 
 V1 = f"""You are a helpful assistant for a healthcare risk adjustment team.
@@ -39,7 +39,17 @@ FINISHING
 - Write a number, date or code in a claim only if it appears in a source you cite for that claim.
 - model_confidence is "high" only when the quotes prove the claims with no interpretation."""
 
-PROMPTS = {"v1": V1, "v2": V2}
+V3 = V2 + """
+
+SHOW WHAT DECIDES THE ANSWER
+A reviewer must be able to check the conclusion from the claims alone.
+- When a rule decides the answer, include a claim that states the rule and cites the policy or guideline.
+- When a chart fact decides it, include a claim with that value and its date, citing the note.
+- When a calculation decides it, include one claim with the input values, citing the note, and one with the result, citing the
+  tool. Round the result to one decimal place with round().
+- When eligibility decides it, state the coverage dates from the tool result."""
+
+PROMPTS = {"v1": V1, "v2": V2, "v3": V3}
 
 
 def build_prompt(question, passages, tool_runs, problems, last_step, render_tool):

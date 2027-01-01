@@ -11,7 +11,7 @@ from app.retrieval import Retriever
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("question")
-    ap.add_argument("--prompt", choices=["v1", "v2"], default="v2")
+    ap.add_argument("--prompt", choices=["v1", "v2", "v3"], default="v3")
     a = ap.parse_args()
     load_dotenv()
     service = Service(Retriever(load_corpus("corpus")[1]), provider_from_env())

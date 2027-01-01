@@ -41,7 +41,7 @@ class Service:
     def __init__(self, retriever, llm):
         self.retriever, self.llm = retriever, llm
 
-    def ask(self, question, prompt_version="v2"):
+    def ask(self, question, prompt_version="v3"):
         run = Run(question.strip(), prompt_version)
         found, coverage = self.retriever.search(run.question)
         run.passages, run.coverage = within_budget(found), coverage

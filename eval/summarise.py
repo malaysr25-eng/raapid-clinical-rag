@@ -3,7 +3,8 @@ import json
 from pathlib import Path
 
 OUT = Path(__file__).parent / "results"
-ORDER = [("local_v1", "First prompt (v1), local"), ("local_v2", "Final prompt (v2), local"), ("hosted_v2", "Final prompt (v2), hosted")]
+ORDER = [("local_v1", "First prompt (v1), local"), ("local_v2", "Second prompt (v2), local"), ("local_v3", "Final prompt (v3), local"),
+         ("hosted_v2", "Second prompt (v2), hosted"), ("hosted_v3", "Final prompt (v3), hosted")]
 runs, day = [], ""
 for name, title in ORDER:
     path = OUT / f"{name}.json"
