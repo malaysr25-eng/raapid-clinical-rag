@@ -1,0 +1,22 @@
+[
+{"code":"E11.9","description":"Type 2 diabetes mellitus without complications","hcc":"HCC 38","also":"t2dm dm"},
+{"code":"E11.22","description":"Type 2 diabetes mellitus with diabetic chronic kidney disease","hcc":"HCC 37","also":"t2dm ckd nephropathy"},
+{"code":"E11.42","description":"Type 2 diabetes mellitus with diabetic polyneuropathy","hcc":"HCC 37","also":"t2dm neuropathy"},
+{"code":"E11.65","description":"Type 2 diabetes mellitus with hyperglycemia","hcc":"HCC 38","also":"t2dm high glucose"},
+{"code":"N18.30","description":"Chronic kidney disease, stage 3 unspecified","hcc":"HCC 329","also":"ckd"},
+{"code":"N18.31","description":"Chronic kidney disease, stage 3a","hcc":"HCC 329","also":"ckd"},
+{"code":"N18.32","description":"Chronic kidney disease, stage 3b","hcc":"HCC 328","also":"ckd"},
+{"code":"N18.4","description":"Chronic kidney disease, stage 4 (severe)","hcc":"HCC 327","also":"ckd"},
+{"code":"I10","description":"Essential (primary) hypertension","hcc":"No payment HCC","also":"htn high blood pressure"},
+{"code":"I50.22","description":"Chronic systolic (congestive) heart failure","hcc":"HCC 226","also":"chf hf reduced ejection fraction"},
+{"code":"I50.9","description":"Heart failure, unspecified","hcc":"HCC 226","also":"chf hf"},
+{"code":"I48.91","description":"Unspecified atrial fibrillation","hcc":"HCC 238","also":"afib"},
+{"code":"J44.9","description":"Chronic obstructive pulmonary disease, unspecified","hcc":"HCC 280","also":"copd without exacerbation"},
+{"code":"J44.1","description":"Chronic obstructive pulmonary disease with (acute) exacerbation","hcc":"HCC 280","also":"copd"},
+{"code":"F33.1","description":"Major depressive disorder, recurrent, moderate","hcc":"HCC 155","also":"mdd depression"},
+{"code":"F32.A","description":"Depression, unspecified","hcc":"No payment HCC","also":"depressive"},
+{"code":"C50.912","description":"Malignant neoplasm of unspecified site of left female breast","hcc":"HCC 23","also":"active breast cancer"},
+{"code":"Z85.3","description":"Personal history of malignant neoplasm of breast","hcc":"No payment HCC","also":"historical history breast cancer"},
+{"code":"R20.2","description":"Paresthesia of skin","hcc":"No payment HCC","also":"tingling numbness"},
+{"code":"Z87.891","description":"Personal history of nicotine dependence","hcc":"No payment HCC","also":"former smoker"}
+]

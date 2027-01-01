@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chart Evidence Desk</title>
+<meta name="description" content="Answers from a fixed set of clinical and policy documents, with every statement tied to a highlighted source.">
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Mono:wght@400;600&family=Atkinson+Hyperlegible+Next:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <p class="name">Chart Evidence Desk</p>
+  <nav aria-label="Sections">
+    <a href="#ask">Ask</a><a href="#documents">Documents</a><a href="#evaluation">Evaluation</a><a href="#method">How it works</a>
+  </nav>
+  <p class="synthetic">Synthetic records only</p>
+</header>
+<main id="main">
+  <section id="view-ask" class="ask" hidden>
+    <div class="work">
+      <form id="form">
+        <label for="question">Ask about the chart notes, coding manual or coverage policies</label>
+        <textarea id="question" rows="3" maxlength="600" required placeholder="For example: Is the kidney disease stage for MBR-1001 supported?"></textarea>
+        <div class="row">
+          <button type="submit" id="send">Get answer</button>
+          <span class="hint" id="hint">Please do not enter real patient information.</span>
+        </div>
+      </form>
+      <div id="result" aria-live="polite"></div>
+      <div id="examples" class="examples"><h2>Questions to try</h2><ul></ul></div>
+    </div>
+    <aside id="evidence" aria-label="Source passages"></aside>
+  </section>
+  <section id="view-documents" class="documents" hidden><div id="doclist" role="list"></div><article id="doc"></article></section>
+  <section id="view-evaluation" class="page" hidden></section>
+  <section id="view-method" class="page prose" hidden>
+    <h1>How an answer is produced</h1>
+    <p>The language model proposes. Ordinary code decides what you see.</p>
+    <ol class="steps">
+      <li><h2>Find passages</h2><p>Documents are split at their section headings. A question is matched by exact words and by similar spelling, and a named patient's question can never retrieve another patient's chart.</p></li>
+      <li><h2>Stop early when nothing matches</h2><p>If the passages do not cover the question, it is refused before any model is called. This costs nothing.</p></li>
+      <li><h2>Reason with tools</h2><p>The model may look up a diagnosis code, check eligibility or calculate. Code runs each tool, limits its time and hands back the result. All three tools use mock data.</p></li>
+      <li><h2>Check every statement</h2><p>Each quote must appear word for word in the passage it cites. Each number and code must appear there too. A reply that fails is returned to the model with the reason, at most twice. What still cannot be proven is removed.</p></li>
+      <li><h2>Say how sure it is</h2><p>Confidence is calculated from the matching, the checks and any tool failure. The model's own opinion is only one part. Every result says whether a person must review it, and why.</p></li>
+    </ol>
+    <h2>Where a person stays in charge</h2>
+    <p>A certified coder confirms every code before submission, because a wrong code is a payment error and may be a compliance matter. A clinician confirms anything that would change a patient record.</p>
+    <p>The service returns one validated JSON object at <code>POST /v1/ask</code>. See the <a href="/docs">interactive API documentation</a>.</p>
+  </section>
+</main>
+<noscript><p class="page">This page needs JavaScript. The API works without it: see /docs.</p></noscript>
+<script src="/static/app.js"></script>
+</body>
+</html>

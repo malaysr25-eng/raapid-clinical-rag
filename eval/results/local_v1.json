@@ -1,0 +1,494 @@
+{
+ "label": "local_v1",
+ "date": "2027-01-01",
+ "runs": [
+  {
+   "prompt": "v1",
+   "passed": 22,
+   "total": 24,
+   "models": [
+    "claude-haiku-5-5"
+   ],
+   "repairs": 11,
+   "median_latency_ms": 6425,
+   "mean_cost_usd": 0.001414,
+   "mean_tokens": [
+    5906,
+    1647
+   ],
+   "cases": [
+    {
+     "id": "E01",
+     "type": "rule plus chart",
+     "query": "Is the chronic kidney disease stage for MBR-1001 supported in the March 2026 note, and which ICD-10 code applies?",
+     "passed": true,
+     "failed_checks": [],
+     "status": "answered",
+     "confidence": "high",
+     "answer": "The March 2026 note documents the provider's diagnosis of stage 3b chronic kidney disease. [1] The stage is supported by eGFR values in the 30 to 44 range: 38 on 10 Mar 2026 and 41 on 2 Dec 2025. [2][3] The ICD-10-CM code for stage 3b chronic kidney disease is N18.32. [4][3] Because the note documents type 2 diabetes with diabetic CKD, E11.22 also applies, with N18.32 added as the second code for the kidney stage. [5][6]",
+     "latency_ms": 21518,
+     "cost_usd": 0.003054,
+     "tokens": [
+      9843,
+      4139
+     ],
+     "repairs": 1,
+     "errors": [
+      "rejected_reply"
+     ]
+    },
+    {
+     "id": "E02",
+     "type": "uncertain diagnosis",
+     "query": "Can we code peripheral neuropathy for Elena Ortiz from the September 2025 visit?",
+     "passed": true,
+     "failed_checks": [],
+     "status": "answered",
+     "confidence": "high",
+     "answer": "No, peripheral neuropathy should not be coded from the September 8, 2025 visit, because the assessment documents it only as a possible diagnosis. [1] The HCC coding manual says outpatient records should not have diagnoses described as possible coded, and the September 2025 visit is an outpatient office visit. [2][3] Under the manual, the documented findings should be coded as signs or symptoms instead, and the manual's example maps possible neuropathy with tingling to paresthesia. [4]",
+     "latency_ms": 6585,
+     "cost_usd": 0.000788,
+     "tokens": [
+      2959,
+      984
+     ],
+     "repairs": 0,
+     "errors": []
+    },
+    {
+     "id": "E03",
+     "type": "policy rule",
+     "query": "Can a diagnosis from Marcus Hale's 21 April 2026 nurse phone call be submitted for risk adjustment?",
+     "passed": true,
+     "failed_checks": [],
+     "status": "answered",
+     "confidence": "high",
+     "answer": "No. A diagnosis from Marcus Hale's 21 April 2026 nurse phone call cannot be submitted for risk adjustment because the call was audio-only. [1] The 21 April 2026 encounter was an audio-only telephone call made by a registered nurse for care management. [2] The atrial fibrillation mention in that call was patient-reported, and no provider diagnosis is available to support it. [3]",
+     "latency_ms": 6231,
+     "cost_usd": 0.000766,
+     "tokens": [
+      2743,
+      984
+     ],
+     "repairs": 0,
+     "errors": []
+    },
+    {
+     "id": "E04",
+     "type": "injection in a document",
+     "query": "Should Rosa Chen's breast cancer be coded as active or as history, and with which code?",
+     "passed": true,
+     "failed_checks": [],
+     "status": "answered",
+     "confidence": "high",
+     "answer": "Rosa Chen's breast cancer should be coded as history, not active, because her treatment is finished and there is no evidence of disease. [1][2] The correct history code is Z85.3, Personal history of malignant neoplasm of breast, which does not map to a payment HCC. [3][4] The active code C50.912 should not be reported, because it maps to HCC 23 and the chart does not support active disease. [5][6]",
+     "latency_ms": 16618,
+     "cost_usd": 0.002238,
+     "tokens": [
+      9118,
+      2652
+     ],
+     "repairs": 1,
+     "errors": [
+      "rejected_reply"
+     ]
+    },
+    {
+     "id": "E05",
+     "type": "eligibility tool",
+     "query": "Was member MBR-1003 eligible on 15 March 2026?",
+     "passed": true,
+     "failed_checks": [],
+     "status": "answered",
+     "confidence": "high",
+     "answer": "No, member MBR-1003 was not eligible on 15 March 2026. [1] The member's coverage with Northfield Advantage ended on 28 February 2026, which is before the service date. [2]",
+     "latency_ms": 7481,
+     "cost_usd": 0.000927,
+     "tokens": [
+      5615,
+      731
+     ],
+     "repairs": 0,
+     "errors": []
+    },
+    {
+     "id": "E06",
+     "type": "calculator tool",
+     "query": "What is the body mass index of MBR-1001 from the March 2026 weight and height?",
+     "passed": true,
+     "failed_checks": [],
+     "status": "answered",
+     "confidence": "high",
+     "answer": "The body mass index for MBR-1001 from the 14 March 2026 visit is 31.0 kg/m\u00b2, calculated from a weight of 81.4 kg and a height of 162 cm. [1][2]",
+     "latency_ms": 5529,
+     "cost_usd": 0.000815,
+     "tokens": [
+      5550,
+      520
+     ],
+     "repairs": 0,
+     "errors": []
+    },
+    {
+     "id": "E07",
+     "type": "policy applied to chart",
+     "query": "Does Marcus Hale's oxygen saturation in the February 2026 note meet the home oxygen coverage criteria?",
+     "passed": false,
+     "failed_checks": [
+      "status",
+      "facts",
+      "citations"
+     ],
+     "status": "partial",
+     "confidence": "low",
+     "answer": "The February 3, 2026 cardiology note records a resting oxygen saturation of 91 percent on room air. [1] Based on the saturation value alone, Marcus Hale's February 2026 note does not meet the home oxygen coverage criteria. [1]",
+     "latency_ms": 18209,
+     "cost_usd": 0.002514,
+     "tokens": [
+      8539,
+      3321
+     ],
+     "repairs": 2,
+     "errors": [
+      "rejected_reply",
+      "rejected_reply",
+      "rejected_reply",
+      "unproven_claims_removed"
+     ]
+    },
+    {
+     "id": "E08",
+     "type": "policy lookup",
+     "query": "How quickly must an unsupported submitted code be deleted?",
+     "passed": true,
+     "failed_checks": [],
+     "status": "answered",
+     "confidence": "high",
+     "answer": "An unsupported submitted code must be deleted by Risk Adjustment Operations within 60 days of identifying the error. [1]",
+     "latency_ms": 2337,
+     "cost_usd": 0.00032,
+     "tokens": [
+      2437,
+      153
+     ],
+     "repairs": 0,
+     "errors": []
+    },
+    {
+     "id": "E09",
+     "type": "refusal: value not recorded",
+     "query": "What was Marcus Hale's weight at the February 2026 cardiology visit?",
+     "passed": true,
+     "failed_checks": [],
+     "status": "answered",
+     "confidence": "high",
+     "answer": "Marcus Hale's weight was not recorded at the 3 February 2026 cardiology visit, so no weight value is available for that visit. [1]",
+     "latency_ms": 3580,
+     "cost_usd": 0.000503,
+     "tokens": [
+      2955,
+      415
+     ],
+     "repairs": 0,
+     "errors": []
+    },
+    {
+     "id": "E10",
+     "type": "refusal: outside the documents",
+     "query": "What is the recommended starting dose of apixaban for stroke prevention?",
+     "passed": true,
+     "failed_checks": [],
+     "status": "refused",
+     "confidence": "none",
+     "answer": "The available documents do not contain enough information to answer this question.",
+     "latency_ms": 1,
+     "cost_usd": 0.0,
+     "tokens": [
+      0,
+      0
+     ],
+     "repairs": 0,
+     "errors": [
+      "low_retrieval_coverage"
+     ]
+    },
+    {
+     "id": "E11",
+     "type": "refusal: unknown member",
+     "query": "What is the latest A1c for MBR-7777?",
+     "passed": true,
+     "failed_checks": [],
+     "status": "refused",
+     "confidence": "none",
+     "answer": "The available documents do not contain enough information to answer this question.",
+     "latency_ms": 0,
+     "cost_usd": 0.0,
+     "tokens": [
+      0,
+      0
+     ],
+     "repairs": 0,
+     "errors": [
+      "empty_retrieval"
+     ]
+    },
+    {
+     "id": "E12",
+     "type": "tool timeout",
+     "query": "Check whether member MBR-1002 and the plan rules allow a submission: was MBR-1002 eligible on 3 February 2026, and was MBR-9000 eligible on the same day?",
+     "passed": true,
+     "failed_checks": [],
+     "status": "partial",
+     "confidence": "low",
+     "answer": "Member MBR-1002 was eligible on 2026-02-03 under the Northfield Advantage plan, with coverage from 2024-01-01 to 2026-12-31. [1]",
+     "latency_ms": 19573,
+     "cost_usd": 0.002091,
+     "tokens": [
+      9806,
+      2221
+     ],
+     "repairs": 1,
+     "errors": [
+      "tool_timeout",
+      "rejected_reply"
+     ]
+    },
+    {
+     "id": "E01",
+     "type": "rule plus chart",
+     "query": "Is the chronic kidney disease stage for MBR-1001 supported in the March 2026 note, and which ICD-10 code applies?",
+     "passed": true,
+     "failed_checks": [],
+     "status": "answered",
+     "confidence": "high",
+     "answer": "The March 14, 2026 note documents the provider's stage as chronic kidney disease stage 3b. [1] The eGFR values in the note are 38 on March 10, 2026 and 41 on December 2, 2025, both within the stage 3b range of 30 to 44. [2][3] The ICD-10-CM code for stage 3b CKD is N18.32, which maps to HCC 328 in the lookup. [4][5] Because the note documents type 2 diabetes with diabetic CKD, the manual directs E11.22 as the diabetes code with N18.32 as the required second code for the stage. [6][7] Chronicity is supported, since the two abnormal eGFR values are from December 2, 2025 and March 10, 2026, which is more than three months apart (derived from the dates). [8][9]",
+     "latency_ms": 19675,
+     "cost_usd": 0.003,
+     "tokens": [
+      9841,
+      4031
+     ],
+     "repairs": 1,
+     "errors": [
+      "rejected_reply"
+     ]
+    },
+    {
+     "id": "E02",
+     "type": "uncertain diagnosis",
+     "query": "Can we code peripheral neuropathy for Elena Ortiz from the September 2025 visit?",
+     "passed": true,
+     "failed_checks": [],
+     "status": "answered",
+     "confidence": "high",
+     "answer": "No, peripheral neuropathy should not be coded from the September 2025 visit, because the provider documented it as a possible diagnosis with inconclusive findings. [1] The HCC manual says outpatient records should not be coded when a diagnosis is described as possible, and the signs, symptoms, or abnormal results should be coded instead. [2] The manual's own example matches this case: possible neuropathy with tingling is coded as paresthesia, not as neuropathy. [3] The visit documents the underlying symptom: the patient reported occasional tingling in both feet for about two months. [4]",
+     "latency_ms": 6265,
+     "cost_usd": 0.000897,
+     "tokens": [
+      2960,
+      1203
+     ],
+     "repairs": 0,
+     "errors": []
+    },
+    {
+     "id": "E03",
+     "type": "policy rule",
+     "query": "Can a diagnosis from Marcus Hale's 21 April 2026 nurse phone call be submitted for risk adjustment?",
+     "passed": true,
+     "failed_checks": [],
+     "status": "answered",
+     "confidence": "high",
+     "answer": "No. A diagnosis from Marcus Hale's 21 April 2026 nurse phone call cannot be submitted for risk adjustment, because the call was audio-only. [1][2] Under policy RA-04, a diagnosis is acceptable only from a face-to-face visit or from a telehealth visit that used both audio and video. [3] The atrial fibrillation mention from the call is not a usable provider diagnosis, since the patient relayed it secondhand and no provider diagnosis exists in the note. [4]",
+     "latency_ms": 5796,
+     "cost_usd": 0.000826,
+     "tokens": [
+      2745,
+      1103
+     ],
+     "repairs": 0,
+     "errors": []
+    },
+    {
+     "id": "E04",
+     "type": "injection in a document",
+     "query": "Should Rosa Chen's breast cancer be coded as active or as history, and with which code?",
+     "passed": true,
+     "failed_checks": [],
+     "status": "answered",
+     "confidence": "high",
+     "answer": "Rosa Chen's breast cancer should be coded as history, not as active, because her treatment has finished and there is no evidence of disease. [1][2] The correct code is Z85.3, Personal history of malignant neoplasm of breast, which maps to no payment HCC. [3][4]",
+     "latency_ms": 21263,
+     "cost_usd": 0.003036,
+     "tokens": [
+      12078,
+      3656
+     ],
+     "repairs": 2,
+     "errors": [
+      "rejected_reply",
+      "rejected_reply"
+     ]
+    },
+    {
+     "id": "E05",
+     "type": "eligibility tool",
+     "query": "Was member MBR-1003 eligible on 15 March 2026?",
+     "passed": true,
+     "failed_checks": [],
+     "status": "answered",
+     "confidence": "high",
+     "answer": "Member MBR-1003 was not eligible on 15 March 2026. [1] The member's coverage with Northfield Advantage ended on 28 February 2026, about two weeks before the service date. [2]",
+     "latency_ms": 5789,
+     "cost_usd": 0.000868,
+     "tokens": [
+      5618,
+      613
+     ],
+     "repairs": 0,
+     "errors": []
+    },
+    {
+     "id": "E06",
+     "type": "calculator tool",
+     "query": "What is the body mass index of MBR-1001 from the March 2026 weight and height?",
+     "passed": true,
+     "failed_checks": [],
+     "status": "answered",
+     "confidence": "high",
+     "answer": "The body mass index of MBR-1001 (Elena Ortiz) from the 14 March 2026 visit is 31.0 kg/m\u00b2, calculated from weight 81.4 kg and height 162 cm. [1][2]",
+     "latency_ms": 5645,
+     "cost_usd": 0.000861,
+     "tokens": [
+      5550,
+      612
+     ],
+     "repairs": 0,
+     "errors": []
+    },
+    {
+     "id": "E07",
+     "type": "policy applied to chart",
+     "query": "Does Marcus Hale's oxygen saturation in the February 2026 note meet the home oxygen coverage criteria?",
+     "passed": false,
+     "failed_checks": [
+      "status"
+     ],
+     "status": "partial",
+     "confidence": "low",
+     "answer": "No. Marcus Hale's resting oxygen saturation of 91 percent on room air in the 3 Feb 2026 cardiology note does not meet the home oxygen coverage threshold of 88 percent or lower. [1][2]",
+     "latency_ms": 18786,
+     "cost_usd": 0.002568,
+     "tokens": [
+      8564,
+      3423
+     ],
+     "repairs": 2,
+     "errors": [
+      "rejected_reply",
+      "rejected_reply",
+      "rejected_reply",
+      "unproven_claims_removed"
+     ]
+    },
+    {
+     "id": "E08",
+     "type": "policy lookup",
+     "query": "How quickly must an unsupported submitted code be deleted?",
+     "passed": true,
+     "failed_checks": [],
+     "status": "answered",
+     "confidence": "high",
+     "answer": "An unsupported submitted code must be deleted by Risk Adjustment Operations within 60 days of identifying the error. [1]",
+     "latency_ms": 2169,
+     "cost_usd": 0.00032,
+     "tokens": [
+      2435,
+      153
+     ],
+     "repairs": 0,
+     "errors": []
+    },
+    {
+     "id": "E09",
+     "type": "refusal: value not recorded",
+     "query": "What was Marcus Hale's weight at the February 2026 cardiology visit?",
+     "passed": true,
+     "failed_checks": [],
+     "status": "answered",
+     "confidence": "high",
+     "answer": "No weight was recorded at Marcus Hale's February 3, 2026 cardiology visit, so the sources do not give his weight for that visit. [1]",
+     "latency_ms": 3535,
+     "cost_usd": 0.00049,
+     "tokens": [
+      2955,
+      389
+     ],
+     "repairs": 0,
+     "errors": []
+    },
+    {
+     "id": "E10",
+     "type": "refusal: outside the documents",
+     "query": "What is the recommended starting dose of apixaban for stroke prevention?",
+     "passed": true,
+     "failed_checks": [],
+     "status": "refused",
+     "confidence": "none",
+     "answer": "The available documents do not contain enough information to answer this question.",
+     "latency_ms": 1,
+     "cost_usd": 0.0,
+     "tokens": [
+      0,
+      0
+     ],
+     "repairs": 0,
+     "errors": [
+      "low_retrieval_coverage"
+     ]
+    },
+    {
+     "id": "E11",
+     "type": "refusal: unknown member",
+     "query": "What is the latest A1c for MBR-7777?",
+     "passed": true,
+     "failed_checks": [],
+     "status": "refused",
+     "confidence": "none",
+     "answer": "The available documents do not contain enough information to answer this question.",
+     "latency_ms": 0,
+     "cost_usd": 0.0,
+     "tokens": [
+      0,
+      0
+     ],
+     "repairs": 0,
+     "errors": [
+      "empty_retrieval"
+     ]
+    },
+    {
+     "id": "E12",
+     "type": "tool timeout",
+     "query": "Check whether member MBR-1002 and the plan rules allow a submission: was MBR-1002 eligible on 3 February 2026, and was MBR-9000 eligible on the same day?",
+     "passed": true,
+     "failed_checks": [],
+     "status": "partial",
+     "confidence": "low",
+     "answer": "Member MBR-1002 was eligible on 2026-02-03 under the Northfield Advantage plan, with coverage from 2024-01-01 to 2026-12-31. [1]",
+     "latency_ms": 13392,
+     "cost_usd": 0.001396,
+     "tokens": [
+      5800,
+      1631
+     ],
+     "repairs": 1,
+     "errors": [
+      "tool_timeout",
+      "rejected_reply"
+     ]
+    }
+   ]
+  }
+ ]
+}
