@@ -3,6 +3,9 @@
 A small service that answers questions from nine synthetic clinical and policy documents. Every statement carries a citation
 that code has checked word for word. When the documents do not support an answer, the service refuses and says what is missing.
 
+**Live service:** https://raapid-clinical-rag.onrender.com (free hosting; the first visit can take a minute to start)<br>
+**Walkthrough video, 6 min 51 s:** https://raapid-clinical-rag.onrender.com/walkthrough
+
 All patients, members, plans and documents are invented. The ICD-10 to HCC table is a mock and must not be used for coding.
 
 | Read | For |
@@ -47,3 +50,5 @@ python eval/run_eval.py         # 12 questions on all three prompt versions
 | `app/pipeline.py` | The loop, the grounding check, repair, confidence and review flags |
 | `app/main.py` | HTTP API, rate limits, log line without question text |
 | `static/` | The interface |
+
+An AI coding assistant was used to build this project. The video narration uses a synthetic voice.

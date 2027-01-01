@@ -84,5 +84,9 @@ def create_app(llm=None, limits=None):
     def home():
         return FileResponse(ROOT / "static" / "index.html")
 
+    @app.get("/walkthrough", include_in_schema=False)
+    def walkthrough():
+        return FileResponse(ROOT / "static" / "walkthrough.html")
+
     app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")
     return app

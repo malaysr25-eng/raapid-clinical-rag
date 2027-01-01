@@ -210,4 +210,4 @@ def test_http_api(capsys):
     client.post("/v1/ask", json={"query": DELETE_Q})
     assert client.post("/v1/ask", json={"query": DELETE_Q}).status_code == 429
     assert client.get("/healthz").json()["documents"] == len(DOCS) == 9
-    assert client.get("/").status_code == 200
+    assert client.get("/").status_code == client.get("/walkthrough").status_code == 200
