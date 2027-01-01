@@ -107,6 +107,12 @@ def test_tool_result_feeds_the_next_step_and_is_cited():
     assert a.citations[1].source_type == "tool"
 
 
+def test_rounding_is_accepted_for_a_tool_result_but_a_wrong_figure_is_not():
+    from app.pipeline import is_rounded
+    assert is_rounded("31.0", [31.0166]) and is_rounded("31", [31.0166])
+    assert not is_rounded("31.1", [31.0166]) and not is_rounded("32", [31.0166])
+
+
 def test_code_must_be_looked_up_before_it_is_stated():
     a, llm = ask("Which code applies to chronic kidney disease stage 3b for MBR-1001?",
                  finish("The code is N18.32.", next(c.id for c in CHUNKS if "staging" in c.section), "code N18.32"),

@@ -194,10 +194,18 @@ def missing_basis(claims, run):
     return out
 
 
+def is_rounded(text, values):
+    """True when the text is one of these tool results, correctly rounded: 31.0 for 31.0166. Chart values must match exactly."""
+    if not re.fullmatch(r"\d+(\.\d+)?", text):
+        return False
+    places = len(text.partition(".")[2])
+    return any(float(text) == round(v, places) for v in values)
+
+
 def check_claim(claim, sources, failed, question, looked_up):
     if not claim.sources:
         return "it has no source."
-    cited = ""
+    cited, tool_numbers = "", []
     for s in claim.sources:
         if s.source_id not in sources:
             return f"source_id {s.source_id!r} was not provided."
@@ -205,8 +213,12 @@ def check_claim(claim, sources, failed, question, looked_up):
             return f"{s.source_id} failed, so it cannot prove anything."
         source = sources[s.source_id]
         quote = flat(s.quote)
-        proven = quote in flat(source) if not s.source_id.startswith("tool-") \
-            else set(quote.split()) <= set(flat(source).split())
+        if s.source_id.startswith("tool-"):
+            tool_numbers += [float(x) for x in re.findall(r"\d+(?:\.\d+)?", source)]
+            have = set(flat(source).split())
+            proven = all(w in have or is_rounded(w, tool_numbers) for w in quote.split())
+        else:
+            proven = quote in flat(source)
         if not quote or not proven:
             return f"the quote {s.quote[:80]!r} is not in {s.source_id}. Copy the words exactly."
         cited += " " + source
@@ -216,7 +228,8 @@ def check_claim(claim, sources, failed, question, looked_up):
     # Compared by value, so 31 and 31.0 agree. The 2 in "kg/m^2" is part of a unit, not a figure.
     known = {float(x.replace(",", "")) for x in NUMBER.findall(cited + " " + question)}
     for number in NUMBER.findall(UNIT_POWER.sub(" ", CODE.sub(" ", claim.text))):
-        if float(number.replace(",", "")) not in known:
+        number = number.replace(",", "")
+        if float(number) not in known and not is_rounded(number, tool_numbers):
             return f"the number {number} is not in the sources cited for it."
     return None
 
