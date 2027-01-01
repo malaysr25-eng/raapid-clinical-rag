@@ -21,6 +21,7 @@ MAX_TOOL_CALLS = 8
 CONTEXT_WORDS = 1200
 CODE = re.compile(r"\b[A-Z]\d[0-9A-Z](?:\.[0-9A-Z]{1,4})?\b")
 NUMBER = re.compile(r"(?<![\w.])\d[\d,]*(?:\.\d+)?")
+UNIT_POWER = re.compile(r"\^\d")
 ELIGIBILITY = re.compile(r"\b(eligib\w*|enrolled|active coverage|covered on)\b", re.I)
 APPLIES_RULE = re.compile(r"\b(support\w*|criteria|submit\w*|submission|coded?|covered|coverage|qualif\w*|meets?|allowed)\b", re.I)
 MEASURED = re.compile(r"\d+(?:\.\d+)?\s*(?:percent|%|mg|mmhg|kg|cm|ml|pg)", re.I)
@@ -212,9 +213,10 @@ def check_claim(claim, sources, failed, question, looked_up):
     for code in CODE.findall(claim.text):
         if code not in looked_up:
             return f"code {code} was not confirmed with icd10_lookup."
-    known = {x.replace(",", "") for x in NUMBER.findall(cited + " " + question)}
-    for number in NUMBER.findall(CODE.sub(" ", claim.text)):
-        if number.replace(",", "") not in known:
+    # Compared by value, so 31 and 31.0 agree. The 2 in "kg/m^2" is part of a unit, not a figure.
+    known = {float(x.replace(",", "")) for x in NUMBER.findall(cited + " " + question)}
+    for number in NUMBER.findall(UNIT_POWER.sub(" ", CODE.sub(" ", claim.text))):
+        if float(number.replace(",", "")) not in known:
             return f"the number {number} is not in the sources cited for it."
     return None
 

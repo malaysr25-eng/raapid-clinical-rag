@@ -102,7 +102,7 @@ def test_tool_result_feeds_the_next_step_and_is_cited():
                  call("calculate", expression="round(81.4 / 1.62 ** 2, 1)"),
                  {**finish("The body mass index is 31.0.", "tool-1", "31.0"), "claims": [
                      {"text": "Weight was 81.4 kg and height 162 cm.", "sources": [{"source_id": next(c.id for c in CHUNKS if c.doc_id == "note_ortiz_2026-03-14" and c.section == "Vitals and results"), "quote": "weight 81.4 kg, height 162 cm"}]},
-                     {"text": "The body mass index is 31.0.", "sources": [{"source_id": "tool-1", "quote": "31.0"}]}]})
+                     {"text": "The body mass index is 31 kg/m^2.", "sources": [{"source_id": "tool-1", "quote": "31.0"}]}]})
     assert a.tool_runs[0].result["value"] == 31.0 and "31.0" in llm.prompts[1]
     assert a.citations[1].source_type == "tool"
 
