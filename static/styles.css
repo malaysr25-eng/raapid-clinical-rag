@@ -40,7 +40,7 @@ button[type=submit]:hover{background:var(--action-deep)}button:disabled{backgrou
 #result:not(:empty){margin-top:32px}
 .status{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
 .tag{display:inline-flex;align-items:center;gap:7px;padding:3px 11px;border-radius:99px;font-size:.9375rem;font-weight:600}
-.tag svg{width:15px;height:15px}
+.tag{white-space:nowrap}.tag svg{width:15px;height:15px}
 .ok{background:var(--ok-bg);color:var(--ok)}.warn{background:var(--warn-bg);color:var(--warn)}.stop{background:var(--stop-bg);color:var(--stop)}
 .claims li,.plain{font-size:1.125rem;line-height:1.6;max-width:68ch;margin-bottom:10px}
 .cite{font-family:var(--data);font-size:.8125rem;font-weight:600;background:var(--mark);color:var(--ink);border:0;border-radius:4px;padding:2px 7px;margin-left:4px;vertical-align:2px;min-width:26px}
