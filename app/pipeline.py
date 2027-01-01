@@ -22,6 +22,8 @@ CONTEXT_WORDS = 1200
 CODE = re.compile(r"\b[A-Z]\d[0-9A-Z](?:\.[0-9A-Z]{1,4})?\b")
 NUMBER = re.compile(r"(?<![\w.])\d[\d,]*(?:\.\d+)?")
 ELIGIBILITY = re.compile(r"\b(eligib\w*|enrolled|active coverage|covered on)\b", re.I)
+APPLIES_RULE = re.compile(r"\b(support\w*|criteria|submit\w*|submission|coded?|covered|coverage|qualif\w*|meets?|allowed)\b", re.I)
+MEASURED = re.compile(r"\d+(?:\.\d+)?\s*(?:percent|%|mg|mmhg|kg|cm|ml|pg)", re.I)
 SCHEMA = inline_schema(ModelStep)
 REFUSAL = "The available documents do not contain enough information to answer this question."
 GATE = "No passage in the document set matches this question closely enough."
@@ -44,6 +46,7 @@ class Service:
     def ask(self, question, prompt_version="v3"):
         run = Run(question.strip(), prompt_version)
         found, coverage = self.retriever.search(run.question)
+        run.names_member = bool(self.retriever.members_in(run.question))
         run.passages, run.coverage = within_budget(found), coverage
         # A pure eligibility question is answered by a tool, so it may pass without matching passages.
         by_tool = bool(ELIGIBILITY.search(run.question) and MEMBER.search(run.question))
@@ -63,7 +66,7 @@ class Service:
                               (0, ["The language model could not be reached."]))
 
     def reason(self, run):
-        problems, step = [], None
+        problems, step, kept = [], None, None
         while run.model_calls < MAX_MODEL_CALLS:
             last = run.model_calls == MAX_MODEL_CALLS - 1 or len(run.tools) >= MAX_TOOL_CALLS
             prompt = build_prompt(run.question, run.passages, run.tools, problems, last, render_tool)
@@ -78,12 +81,23 @@ class Service:
                     continue
             if not problems:
                 good, problems = verify(step, run)
+                if not problems and not kept and not last:
+                    # Every claim is proven, but is the deciding fact shown? Ask once, and keep this answer in case the next is worse.
+                    problems = missing_basis(good, run)
+                    if problems:
+                        kept = (step, good)
+                        run.errors.append("asked_for_deciding_fact")
+                        continue
                 if not problems:
                     return run.conclude(step, good, dropped=0)
+            if kept:
+                return run.conclude(*kept, dropped=0)
             run.errors.append("rejected_reply")
             if run.repairs >= MAX_REPAIRS:
                 break
             run.repairs += 1
+        if kept:
+            return run.conclude(*kept, dropped=0)
         # Repairs are used up: keep only what code could prove, or refuse.
         if step is None or step.action != "finish":
             run.errors.append("unusable_model_output")
@@ -151,6 +165,34 @@ def verify(step, run):
     return good, problems
 
 
+def missing_basis(claims, run):
+    """What a reviewer would need to check the conclusion: the rule, the measured value, or the coverage dates."""
+    if not claims:
+        return []
+    text = " ".join(c.text for c in claims)
+    kinds = {c.id: c.kind for c, _ in run.passages}
+    cited = [(s.source_id, s.quote) for c in claims for s in c.sources]
+    out = []
+    if APPLIES_RULE.search(run.question) and run.names_member:
+        if not any(kinds.get(i) in ("policy", "guideline") for i, _ in cited) and {"policy", "guideline"} & set(kinds.values()):
+            out.append("The answer applies a rule but does not show it. Add a claim that states the rule, citing the policy or guideline.")
+        if not any(kinds.get(i) == "chart_note" for i, _ in cited) and "chart_note" in kinds.values():
+            out.append("The answer depends on the chart but does not show it. Add a claim with the chart fact, citing the note.")
+    for t in run.tools:
+        if t["name"] == "check_eligibility" and t["status"] == "ok" and any(i == t["id"] for i, _ in cited) \
+                and t["result"]["coverage_to"] not in text:
+            out.append(f"State the coverage dates from {t['id']} in the claim, exactly as printed there.")
+        if t["name"] == "calculate" and t["status"] == "ok" and "chart_note" in kinds.values() \
+                and not any(kinds.get(i) == "chart_note" for i, _ in cited):
+            out.append("Add a claim with the input values of the calculation, citing the note.")
+    for c in claims:
+        measured = [s.quote for s in c.sources if kinds.get(s.source_id) == "chart_note" and MEASURED.search(s.quote)]
+        if measured and not NUMBER.search(text):
+            out.append(f"State the measured value in the claim: {measured[0][:80]!r}.")
+            break
+    return out
+
+
 def check_claim(claim, sources, failed, question, looked_up):
     if not claim.sources:
         return "it has no source."
@@ -185,6 +227,7 @@ class Run:
         self.id, self.started = uuid.uuid4().hex[:12], time.perf_counter()
         self.passages, self.tools, self.errors = [], [], []
         self.coverage = self.cost = 0.0
+        self.names_member = False
         self.model, self.model_calls, self.repairs, self.input, self.output = None, 0, 0, 0, 0
 
     def count(self, reply):

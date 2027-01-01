@@ -100,17 +100,32 @@ def test_model_can_say_the_passages_do_not_answer():
 def test_tool_result_feeds_the_next_step_and_is_cited():
     a, llm = ask("What is the body mass index of MBR-1001 from the March 2026 weight and height?",
                  call("calculate", expression="round(81.4 / 1.62 ** 2, 1)"),
-                 finish("The body mass index is 31.0.", "tool-1", "31.0"))
+                 {**finish("The body mass index is 31.0.", "tool-1", "31.0"), "claims": [
+                     {"text": "Weight was 81.4 kg and height 162 cm.", "sources": [{"source_id": next(c.id for c in CHUNKS if c.doc_id == "note_ortiz_2026-03-14" and c.section == "Vitals and results"), "quote": "weight 81.4 kg, height 162 cm"}]},
+                     {"text": "The body mass index is 31.0.", "sources": [{"source_id": "tool-1", "quote": "31.0"}]}]})
     assert a.tool_runs[0].result["value"] == 31.0 and "31.0" in llm.prompts[1]
-    assert a.citations[0].source_type == "tool"
+    assert a.citations[1].source_type == "tool"
 
 
 def test_code_must_be_looked_up_before_it_is_stated():
     a, llm = ask("Which code applies to chronic kidney disease stage 3b for MBR-1001?",
                  finish("The code is N18.32.", next(c.id for c in CHUNKS if "staging" in c.section), "code N18.32"),
                  call("icd10_lookup", query="N18.32"),
-                 finish("The code is N18.32.", "tool-1", "N18.32"))
-    assert "not confirmed with icd10_lookup" in llm.prompts[1] and a.status == "answered"
+                 finish("The code is N18.32.", "tool-1", "N18.32"), "not json")
+    assert "not confirmed with icd10_lookup" in llm.prompts[1] and a.status == "answered"  # The worse second reply is ignored.
+
+
+def test_missing_rule_is_requested_once_and_a_true_answer_is_kept():
+    question = "Can a diagnosis from Marcus Hale's 21 April 2026 nurse phone call be submitted for risk adjustment?"
+    note = next(c for c in CHUNKS if "phone" in c.doc_id)
+    rule = next(c for c in CHUNKS if c.section == "Acceptable encounters")
+    bare = finish("No, the contact was an audio-only telephone call.", note.id, "Audio-only telephone call")
+    full = {**bare, "claims": bare["claims"] + [{"text": "Audio-only telephone calls are not acceptable.", "sources": [
+        {"source_id": rule.id, "quote": "Audio-only telephone calls are not acceptable"}]}]}
+    a, llm = ask(question, bare, full)
+    assert "does not show it" in llm.prompts[1] and len(a.claims) == 2
+    a, llm = ask(question, bare, bare)
+    assert a.status == "answered" and len(llm.prompts) == 2
 
 
 def test_tool_timeout_lowers_confidence_and_cannot_be_cited(monkeypatch):
@@ -120,7 +135,7 @@ def test_tool_timeout_lowers_confidence_and_cannot_be_cited(monkeypatch):
         {"name": "check_eligibility", "arguments": {"member_id": m, "service_date": "2026-02-03"}}
         for m in ("MBR-1002", "MBR-9000")]}
     bad = finish("MBR-9000 was eligible.", "tool-2", "MBR-9000")
-    good = finish("MBR-1002 was eligible on that date.", "tool-1", "true", support="partial",
+    good = finish("MBR-1002 was eligible: covered from 2024-01-01 to 2026-12-31.", "tool-1", "true", support="partial",
                   missing_information=["MBR-9000 could not be checked."])
     a, _ = ask("Were MBR-1002 and MBR-9000 eligible on 2026-02-03?", request, bad, good)
     assert [t.status for t in a.tool_runs] == ["ok", "timeout"]

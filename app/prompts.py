@@ -46,8 +46,7 @@ A reviewer must be able to check the conclusion from the claims alone.
 - When a rule decides the answer, include a claim that states the rule and cites the policy or guideline.
 - When a chart fact decides it, include a claim with that value and its date, citing the note.
 - When a calculation decides it, include one claim with the input values, citing the note, and one with the result, citing the
-  tool. Round the result to one decimal place with round().
-- When eligibility decides it, state the coverage dates from the tool result."""
+  tool. Round the result to one decimal place with round()."""
 
 PROMPTS = {"v1": V1, "v2": V2, "v3": V3}
 
