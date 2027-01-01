@@ -28,6 +28,7 @@ with argument checks and time limits. [PROMPTS.md](PROMPTS.md) covers the prompt
 - **Refusal before the model.** If the passages cover under 30 percent of the question's informative words, it is refused at no cost.
 - **Proof for each statement.** Quotes must match their source word for word. Numbers must appear in the cited source, and codes in
   a lookup result. Statements that fail are corrected once or twice, then removed.
+- **The deciding fact is shown.** An answer that omits the rule, value or date behind it is sent back once to add it.
 - **Signals for reviewers.** Every result has a confidence level with reasons, missing information and a review flag. Confidence is
   computed from coverage, repairs, tool failures and removed statements; the model's opinion is 30 percent of it.
 - **Hostile text.** One note contains a planted instruction to report active cancer. Passages are marked as data, and a code cannot be
@@ -48,17 +49,19 @@ the task does not need.
 Twelve questions cover rules, charts, tools, a planted instruction, a tool timeout and three refusal types. Fixed rules score the
 outcome, facts, cited documents and tools used.
 
-| Run | Passed | Repairs | Median time | Cost per question |
-|---|---|---|---|---|
-| Prompt v1, Claude Haiku 5.5 | 22 of 24 | 11 | 6.4 s | $0.00141 |
-| Prompt v2, Claude Haiku 5.5 | 24 of 24 | 2 | 7.3 s | $0.00108 |
-HOSTED_ROW
+| Run | Model | Passed | Repairs | Median time | Cost per question |
+|---|---|---|---|---|---|
+| Prompt v1, local | Claude Haiku 5.5 | 22 of 24 | 11 | 6.4 s | $0.0014 |
+| Prompt v2, local | Claude Haiku 5.5 | 24 of 24 | 2 | 7.3 s | $0.0011 |
+| Prompt v2, hosted | Gemini 3.5 Flash-Lite | 9 of 12 | 4 | 4.0 s | $0.0021 |
+| **Final: v3 and code check, local** | Claude Haiku 5.5 | 24 of 24 | 2 | 7.2 s | $0.0013 |
+| **Final: v3 and code check, hosted** | Gemini 3.5 Flash-Lite | 24 of 24 | 1 | 3.7 s | $0.0019 |
 
-Costs are list prices. No money was spent: local runs used a Claude subscription and the hosted service uses a free Gemini tier. Local
-times include starting a program for each call.
+These questions were also used to find faults, so a perfect score is not an accuracy estimate. Costs are list prices; the hosted
+service uses a free tier and local runs a Claude subscription. Local times include starting a program for each call.
 
-**At scale.** 5,000 documents a day, one question each, would cost about $5.40 a day on Claude Haiku 5.5 and take about 10 hours one at a
-time, or under 1.5 hours with eight in parallel. The limits would be provider rate limits and reviewer time, not compute.
+**At scale.** 5,000 documents a day, one question each, would cost about $9.50 a day on the hosted model and take about 5 hours one at a
+time, or under an hour with eight in parallel. The limits would be provider rate limits and reviewer time, not compute.
 
 ## Known limitations
 

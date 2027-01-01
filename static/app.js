@@ -139,7 +139,7 @@ async function showEvaluation() {
   let data; try { data = await load("/v1/evaluation"); } catch { box.replaceChildren(el("h1", {}, "Evaluation"), el("p", {}, "No evaluation has been recorded yet.")); return; }
   const secs = ms => `${(ms / 1000).toFixed(1)} s`;
   box.replaceChildren(el("h1", {}, "Evaluation"),
-    el("p", {}, `${new Set(data.runs[0].cases.map(c => c.id)).size} questions with known answers, each asked twice and scored by fixed rules: the outcome, the facts, the cited documents and the tools used. Recorded ${data.date}.`),
+    el("p", {}, `${new Set(data.runs[0].cases.map(c => c.id)).size} questions with known answers, scored by fixed rules: the outcome, the facts, the cited documents and the tools used. Recorded ${data.date}.`),
     el("h2", {}, "Runs"), el("div", { class: "scroll" }, el("table", {},
       el("thead", {}, el("tr", {}, ...["Run", "Model", "Passed", "Repairs", "Median time", "Mean cost"].map((h, i) => el("th", { class: i > 1 ? "num" : undefined }, h)))),
       el("tbody", {}, data.runs.map(r => el("tr", {}, el("td", {}, r.name), el("td", {}, r.models.join(", ")), el("td", { class: "num" }, `${r.passed} of ${r.total}`), el("td", { class: "num" }, String(r.repairs)), el("td", { class: "num" }, secs(r.median_latency_ms)), el("td", { class: "num" }, `$${r.mean_cost_usd.toFixed(5)}`)))))),
